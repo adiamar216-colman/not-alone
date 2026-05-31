@@ -1,0 +1,5 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="לא לבד">
+  <rect width="64" height="64" rx="16" fill="#dff1e9"/>
+  <circle cx="32" cy="31" r="20" fill="#fffaf6"/>
+  <path d="M32 45s-17-9.8-17-22.2c0-6 4.2-10.8 10-10.8 3.3 0 5.8 1.6 7 4.1 1.2-2.5 3.7-4.1 7-4.1 5.8 0 10 4.8 10 10.8C49 35.2 32 45 32 45z" fill="#2f7d75"/>
+</svg>
