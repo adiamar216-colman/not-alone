@@ -57,3 +57,44 @@ Works on:
 │   ├── images/
 │   └── icons/
 └── README.md
+Goals
+
+The project aims to:
+
+Increase awareness of social courage
+Encourage positive social interactions
+Help teenagers overcome social fears
+Create a safe and supportive online experience
+Development
+
+Clone the repository:
+
+git clone https://github.com/your-username/not-alone.git
+
+Open the project:
+
+cd not-alone
+
+Run locally using Live Server or open index.html in your browser.
+
+Future Improvements
+Progress tracking
+User accounts
+Personalized challenge recommendations
+Community support features
+Accessibility enhancements
+Multi-language support
+Team
+
+This project was created as part of a social impact educational initiative focused on empowering teenagers through technology, creativity, and collaboration.
+
+Contributors worked on:
+
+Content creation
+User experience design
+Challenge development
+Website design
+Project presentation
+License
+
+This project is intended for educational purposes.
