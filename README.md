@@ -1,100 +1,103 @@
-# Not Alone – Social Courage Platform
+# Not Alone - Social Courage Platform
 
-A modern, responsive website designed to help teenagers build social courage through small daily challenges, practical tips, and supportive content.
+לא לבד is a warm Hebrew website that helps teens understand social courage, feel less alone, and take small brave steps in social situations.
 
-## About the Project
-
-**Not Alone** is a final project created to encourage social confidence and emotional resilience among teenagers.
-
-The platform helps young people understand that social fears are normal and that courage is built through small, everyday actions.
-
-The website provides:
-- Social courage challenges
-- Confidence-building tips
-- Real-life scenarios
-- Supportive messages
-- Educational content about social courage
+The project is built as an independent student initiative and respectfully acknowledges Shavot Association in the footer.
 
 ## Features
 
-### Hero Section
-A welcoming introduction with a clear call-to-action.
+- Hebrew RTL landing page
+- Responsive navigation and layout
+- Social courage explanations, challenges, tips, and scenarios
+- Anonymous feelings wall
+- Client-side and server-side bad-word blocking
+- PostgreSQL support for persisted anonymous feelings
+- SEO metadata, Open Graph tags, Twitter/X tags, favicon, and Google verification file
 
-### Daily Courage Challenges
-Interactive challenge cards that encourage users to take small social steps.
+## Tech Stack
 
-### Practical Tips
-Simple and actionable advice for building confidence.
+- HTML
+- CSS
+- Vanilla JavaScript
+- Node.js
+- Express
+- PostgreSQL with `pg`
 
-### Real-Life Scenarios
-Examples of common social situations and ways to respond with courage.
+## Local Development
 
-### Supportive Environment
-Messages that help users feel understood, supported, and less alone.
+Install dependencies:
 
-### Fully Responsive Design
-Works on:
-- Desktop
-- Tablet
-- Mobile devices
+```bash
+npm install
+```
 
-## Technologies Used
+Run the app:
 
-- HTML5
-- CSS3
-- JavaScript (Vanilla JS)
-- Responsive Design
-- RTL (Right-to-Left) Support
+```bash
+npm start
+```
 
-## Project Structure
+Open:
 
 ```text
-/
-├── index.html
-├── style.css
-├── script.js
-├── assets/
-│   ├── images/
-│   └── icons/
-└── README.md
-Goals
+http://localhost:3000
+```
 
-The project aims to:
+Without `DATABASE_URL`, the site still works and the feelings wall falls back to local browser storage.
 
-Increase awareness of social courage
-Encourage positive social interactions
-Help teenagers overcome social fears
-Create a safe and supportive online experience
-Development
+## Railway Deployment
 
-Clone the repository:
+This project is ready for Railway with:
 
-git clone https://github.com/your-username/not-alone.git
+- `Procfile`
+- `package.json`
+- `server.js`
 
-Open the project:
+Railway start command:
 
-cd not-alone
+```text
+node server.js
+```
 
-Run locally using Live Server or open index.html in your browser.
+The `Procfile` already contains:
 
-Future Improvements
-Progress tracking
-User accounts
-Personalized challenge recommendations
-Community support features
-Accessibility enhancements
-Multi-language support
-Team
+```text
+web: node server.js
+```
 
-This project was created as part of a social impact educational initiative focused on empowering teenagers through technology, creativity, and collaboration.
+## PostgreSQL Setup On Railway
 
-Contributors worked on:
+1. Add a PostgreSQL database to the Railway project.
+2. Connect the database service to this web service.
+3. Make sure the web service has the `DATABASE_URL` environment variable.
+4. Deploy the app.
 
-Content creation
-User experience design
-Challenge development
-Website design
-Project presentation
-License
+The server creates this table automatically on first database use:
 
-This project is intended for educational purposes.
+```sql
+CREATE TABLE IF NOT EXISTS anonymous_feelings (
+  id SERIAL PRIMARY KEY,
+  message TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+```
+
+## Important Notes
+
+- You do not need Gunicorn.
+- You do not need WhiteNoise.
+- Gunicorn and WhiteNoise are mainly relevant for Python/Django apps.
+- This project uses Node/Express, so Railway can run it with `node server.js`.
+
+## Environment Variables
+
+```text
+PORT=3000
+DATABASE_URL=postgresql://USER:PASSWORD@HOST:PORT/DATABASE
+```
+
+Railway usually provides `PORT` and `DATABASE_URL` automatically.
+
+## License
+
+Educational project.

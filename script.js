@@ -40,7 +40,9 @@ feedbackForm.addEventListener("submit", (event) => {
 });
 
 const feelingStorageKey = "socialCourageFeelings";
+const feelingsApiPath = "/api/feelings";
 let memoryFeelings = null;
+let useDatabaseFeelings = false;
 const defaultFeelings = [
   "היום היה לי קשה להתחיל שיחה, אבל עצם זה ששמתי לב לזה הוא צעד.",
   "אני מפחד/ת מדחייה, ועדיין רוצה לנסות להגיד שלום למישהו חדש.",
@@ -93,10 +95,50 @@ function containsBlockedWord(text) {
   return blockedWords.some((word) => normalizedText.includes(word.toLowerCase()));
 }
 
-function renderFeelings() {
+function normalizeFeeling(feeling) {
+  return typeof feeling === "string" ? { message: feeling } : feeling;
+}
+
+async function loadFeelings() {
+  try {
+    const response = await fetch(feelingsApiPath);
+    if (!response.ok) throw new Error("Feelings API is unavailable.");
+
+    const data = await response.json();
+    useDatabaseFeelings = true;
+    return data.feelings.length > 0 ? data.feelings : defaultFeelings.map(normalizeFeeling);
+  } catch (error) {
+    useDatabaseFeelings = false;
+    return getStoredFeelings().map(normalizeFeeling);
+  }
+}
+
+async function saveFeeling(message) {
+  if (useDatabaseFeelings) {
+    const response = await fetch(feelingsApiPath, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ message })
+    });
+
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      throw new Error(data.error || "Could not save feeling.");
+    }
+
+    return;
+  }
+
+  const updatedFeelings = [message, ...getStoredFeelings()].slice(0, 8);
+  saveFeelings(updatedFeelings);
+}
+
+async function renderFeelings() {
   if (!feelingsList) return;
 
-  const feelings = getStoredFeelings();
+  const feelings = await loadFeelings();
   feelingsList.innerHTML = "";
 
   if (feelings.length === 0) {
@@ -105,11 +147,12 @@ function renderFeelings() {
   }
 
   feelings.forEach((feeling) => {
+    const normalizedFeeling = normalizeFeeling(feeling);
     const post = document.createElement("article");
     post.className = "feeling-post";
 
     const text = document.createElement("p");
-    text.textContent = feeling;
+    text.textContent = normalizedFeeling.message;
 
     const label = document.createElement("span");
     label.textContent = "שיתוף אנונימי";
@@ -122,7 +165,7 @@ function renderFeelings() {
 if (feelingForm) {
   renderFeelings();
 
-  feelingForm.addEventListener("submit", (event) => {
+  feelingForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     const message = feelingMessage.value.trim();
     shareNote.classList.remove("is-error");
@@ -139,16 +182,28 @@ if (feelingForm) {
       return;
     }
 
-    const updatedFeelings = [message, ...getStoredFeelings()].slice(0, 8);
-    saveFeelings(updatedFeelings);
-    renderFeelings();
-    feelingForm.reset();
-    shareNote.textContent = "השיתוף נוסף לקיר המקומי בדפדפן הזה.";
+    try {
+      await saveFeeling(message);
+      await renderFeelings();
+      feelingForm.reset();
+      shareNote.textContent = useDatabaseFeelings
+        ? "השיתוף נוסף לקיר האנונימי."
+        : "השיתוף נוסף לקיר המקומי בדפדפן הזה.";
+    } catch (error) {
+      shareNote.textContent = "לא הצלחנו לשמור כרגע. נסו שוב עוד רגע.";
+      shareNote.classList.add("is-error");
+    }
   });
 }
 
 if (clearFeelingsButton) {
   clearFeelingsButton.addEventListener("click", () => {
+    if (useDatabaseFeelings) {
+      shareNote.classList.remove("is-error");
+      shareNote.textContent = "במצב מחובר למסד נתונים, הניקוי המקומי לא מוחק שיתופים מהשרת.";
+      return;
+    }
+
     saveFeelings([]);
     renderFeelings();
     shareNote.classList.remove("is-error");
