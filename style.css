@@ -536,6 +536,50 @@ minmax(0,
   gap:30px;
   padding:32px}
 
+.about-content > p {
+  margin-top: 0;
+}
+
+.project-credits {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(39, 50, 56, 0.12);
+}
+
+.project-credits h3 {
+  margin: 0 0 14px;
+  color: var(--text);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.credits-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.credits-list li {
+  position: relative;
+  padding-inline-start: 12px;
+  font-size: 0.98rem;
+}
+
+.credits-list li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.72em;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
 .contact-section {
   max-width:760px}
 
@@ -1350,35 +1394,6 @@ var(--max-width));
 .situation-option:disabled { cursor: default; }
 .situation-feedback { min-height: 26px; margin: 18px 0 0; color: var(--primary-dark); font-weight: 700; }
 
-.heroines-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.heroine-card {
-  padding: 22px;
-  border: 1px solid rgba(39, 50, 56, 0.09);
-  border-radius: var(--radius);
-  background: #ffffff;
-  box-shadow: var(--shadow-soft);
-  transition: transform 180ms ease, box-shadow 180ms ease;
-}
-
-.heroine-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(36, 67, 63, 0.12); }
-.heroine-card h3 { margin: 12px 0 5px; }
-.heroine-card p { margin: 0; color: var(--muted); }
-.heroine-avatar {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--green-soft);
-  color: var(--primary-dark);
-  font-weight: 800;
-}
-
 .courage-wall-layout {
   display: grid;
   grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.7fr);
@@ -1470,7 +1485,6 @@ var(--max-width));
   }
 
   .badges-list,
-  .heroines-grid,
   .courage-posts {
     grid-template-columns: 1fr;
   }

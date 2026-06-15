@@ -10,7 +10,7 @@
 - Daily social situation question with three reflective choices
 - Local courage points and unlockable achievement badges
 - PostgreSQL-backed Wall of Courage for encouragements, compliments, and brave moments
-- Nine-card participant section ready for the final names
+- Subtle project credits naming the nine student creators
 - Registration and login with bcrypt password hashing
 - Secure HTTP-only session cookies
 - Automatically generated anonymous nicknames
