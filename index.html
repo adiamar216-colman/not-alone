@@ -62,9 +62,10 @@
         <li><a href="#challenges">אתגרים</a></li>
         <li><a href="#tips">טיפים</a></li>
         <li><a href="#share">שיתוף</a></li>
+        <li><a href="#community">קהילה</a></li>
         <li><a href="#stories">סיפורים</a></li>
         <li><a href="#about">על הפרויקט</a></li>
-        <li><a class="nav-cta" href="#contact">משוב</a></li>
+        <li><a class="nav-cta" href="#account">כניסה</a></li>
       </ul>
     </nav>
   </header>
@@ -116,8 +117,19 @@
     <section class="section section-band" id="challenges">
       <div class="section-heading">
         <p class="eyebrow">אתגרי אומץ קטנים</p>
-        <h2>לא צריך קפיצה ענקית. מספיק צעד קטן.</h2>
-        <p>בחרו אתגר אחד ליום. אם לא הצליח, לא קרה כלום. מחר אפשר להתחיל מחדש.</p>
+        <h2>גלגל האומץ היומי</h2>
+        <p>האתגר משתנה בכל יום ונשמר עבור כולם. לחצו על הגלגל כדי לגלות את האתגר של היום.</p>
+      </div>
+      <div class="daily-challenge-layout">
+        <button class="challenge-wheel" type="button" aria-label="סיבוב גלגל האומץ" data-challenge-wheel>
+          <span class="wheel-pointer" aria-hidden="true"></span>
+          <span class="wheel-center">לחצו<br>לסיבוב</span>
+        </button>
+        <div class="daily-challenge-result" aria-live="polite">
+          <p class="challenge-date" data-challenge-date>טוענים את האתגר היומי...</p>
+          <h3 data-challenge-result>האתגר יתגלה אחרי הסיבוב</h3>
+          <p>אותו אתגר מוצג לכל המשתמשים באותו יום. מחר יחכה כאן צעד חדש.</p>
+        </div>
       </div>
       <div class="challenge-grid">
         <article class="challenge-card"><span class="challenge-number">1</span><h3>להגיד שלום למישהו חדש</h3><p>חיוך קטן ו“היי” יכולים לפתוח דלת לשיחה שלא ציפיתם לה.</p></article>
@@ -155,7 +167,7 @@
       <div class="section-heading">
         <p class="eyebrow">מקום לפרוק בלי שם</p>
         <h2>שיתוף רגשות אנונימי</h2>
-        <p>כאן אפשר לכתוב משפט קצר על מה שמרגישים. ההודעה נשארת בדפדפן הזה בלבד, בלי שם ובלי שליחה לשרת. מילים פוגעניות או מסוכנות ייחסמו.</p>
+        <p>כאן אפשר לכתוב משפט קצר על מה שמרגישים בלי שם. כשהמסד מחובר ההודעה נשמרת בקיר המשותף, ומילים פוגעניות, מסוכנות או פרטים אישיים נחסמים.</p>
       </div>
       <div class="share-grid">
         <form class="feeling-form" aria-label="טופס שיתוף רגשות אנונימי">
@@ -173,6 +185,81 @@
         </div>
       </div>
     </section>
+
+    <section class="section section-band community-section" id="community">
+      <div class="section-heading">
+        <p class="eyebrow">קהילה בטוחה בלי שמות אמיתיים</p>
+        <h2>הצ'אט האנונימי של לא לבד</h2>
+        <p>הצ'אט פתוח למשתמשים רשומים בלבד. כל משתמש מקבל כינוי אנונימי אוטומטי, והשם או כתובת הדוא"ל לעולם אינם מוצגים לאחרים.</p>
+      </div>
+
+      <div class="account-panel" id="account">
+        <div class="auth-intro">
+          <h3>כניסה לקהילה</h3>
+          <p>צרו חשבון או התחברו. הסיסמה נשמרת כגיבוב חד-כיווני ומעולם לא נשמרת כטקסט רגיל.</p>
+        </div>
+        <div class="auth-forms" data-auth-forms>
+          <form class="auth-form" data-register-form>
+            <h3>הרשמה</h3>
+            <label for="register-email">דוא"ל</label>
+            <input id="register-email" name="email" type="email" autocomplete="email" required>
+            <label for="register-password">סיסמה</label>
+            <input id="register-password" name="password" type="password" minlength="8" maxlength="72" autocomplete="new-password" required>
+            <button class="button primary" type="submit">יצירת חשבון</button>
+          </form>
+          <form class="auth-form" data-login-form>
+            <h3>כניסה</h3>
+            <label for="login-email">דוא"ל</label>
+            <input id="login-email" name="email" type="email" autocomplete="email" required>
+            <label for="login-password">סיסמה</label>
+            <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+            <button class="button secondary" type="submit">כניסה</button>
+          </form>
+        </div>
+        <div class="signed-in-panel" data-signed-in hidden>
+          <div>
+            <span>הכינוי האנונימי שלך</span>
+            <strong data-user-nickname></strong>
+          </div>
+          <button class="button ghost compact-button" type="button" data-logout>יציאה</button>
+        </div>
+        <p class="auth-status" role="status" aria-live="polite" data-auth-status></p>
+      </div>
+
+      <div class="guidelines-panel" data-guidelines hidden>
+        <h3>לפני שנכנסים: כללי הקהילה</h3>
+        <ul>
+          <li>מדברים בכבוד. אין בריונות, השפלה, הטרדה או דברי שנאה.</li>
+          <li>לא משתפים שם מלא, מספר טלפון, כתובת, בית ספר, קישורים או חשבונות חברתיים.</li>
+          <li>לא מפרסמים קללות, איומים או תוכן פוגעני.</li>
+          <li>מדווחים על הודעה שמרגישה לא בטוחה. שלושה דיווחים שונים מסתירים אותה אוטומטית.</li>
+          <li>במצב של סכנה או מצוקה פונים מיד למבוגר אחראי או לשירותי חירום. הצ'אט אינו שירות טיפולי.</li>
+        </ul>
+        <label class="guidelines-check">
+          <input type="checkbox" data-guidelines-checkbox>
+          <span>קראתי ואני מסכים/ה לשמור על קהילה בטוחה ומכבדת.</span>
+        </label>
+        <button class="button primary" type="button" data-accept-guidelines disabled>כניסה לצ'אט</button>
+      </div>
+
+      <div class="chat-panel" data-chat hidden>
+        <div class="chat-header">
+          <div>
+            <h3>חדר הקהילה</h3>
+            <p>הודעות חדשות מתעדכנות אוטומטית. פרטים אישיים ושפה פוגענית נחסמים לפני הפרסום.</p>
+          </div>
+          <span class="online-badge">קהילה אנונימית</span>
+        </div>
+        <div class="chat-messages" data-chat-messages aria-live="polite"></div>
+        <form class="chat-form" data-chat-form>
+          <label class="visually-hidden" for="chat-message">הודעה לצ'אט</label>
+          <textarea id="chat-message" name="message" rows="2" maxlength="500" placeholder="כתבו משהו תומך ומכבד..." required></textarea>
+          <button class="button primary" type="submit">שליחה</button>
+        </form>
+        <p class="chat-status" role="status" aria-live="polite" data-chat-status></p>
+      </div>
+    </section>
+
     <section class="section" id="stories">
       <div class="section-heading"><p class="eyebrow">סיפורים מהחיים</p><h2>מצבים חברתיים ואפשרויות אמיצות</h2></div>
       <div class="scenario-grid">
@@ -214,6 +301,8 @@
     <a href="#top">חזרה למעלה</a>
   </footer>
   <script src="script.js"></script>
+  <script src="challenge-wheel.js"></script>
+  <script src="community.js"></script>
 </body>
 </html>
 
