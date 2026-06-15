@@ -16,6 +16,7 @@ const {
 } = require("./src/auth");
 const { moderateMessage } = require("./src/moderation");
 const { ModerationError, saveChatMessage } = require("./src/chat-service");
+const { deleteUnsafeStoredMessages } = require("./src/moderation-cleanup");
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -301,7 +302,11 @@ app.get("*", (request, response) => {
 });
 
 async function startServer() {
-  if (databaseConfigured) await runMigrations();
+  if (databaseConfigured) {
+    await runMigrations();
+    const deletedCount = await deleteUnsafeStoredMessages(pool);
+    if (deletedCount > 0) console.log(`Deleted ${deletedCount} unsafe stored chat message(s)`);
+  }
   app.listen(port, () => console.log(`Not Alone is running on port ${port}`));
 }
 

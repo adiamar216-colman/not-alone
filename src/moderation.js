@@ -36,6 +36,16 @@ const contactCues = "username|user name|handle|account|profile|dm|contact|messag
 
 const detectors = [
   {
+    code: "AGE_DISCLOSURE",
+    publicMessage: "ההודעה נדחתה כי אסור לשתף גיל אישי בצ'אט האנונימי.",
+    patterns: [
+      /(?:אני\s+)?(?:בן|בת)\s+(?:גיל\s*)?\d{1,3}\b/i,
+      /(?:הגיל\s+שלי|אני\s+בגיל)\s*(?::|הוא|זה)?\s*\d{1,3}\b/i,
+      /\b(?:i\s*(?:am|'m)|im)\s+\d{1,3}(?:\s+years?\s+old)?\b/i,
+      /\b(?:my\s+age\s+is|age\s*:)\s*\d{1,3}\b/i
+    ]
+  },
+  {
     code: "EMAIL_ADDRESS",
     publicMessage: "ההודעה נדחתה כי אסור לשתף כתובת דוא\"ל בצ'אט.",
     patterns: [

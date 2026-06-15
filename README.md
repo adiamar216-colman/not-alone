@@ -13,7 +13,9 @@
 - Registered-user-only community chat
 - Community guidelines gate before chat access
 - Server-side offensive-language, harassment, spam, and personal-information checks
+- Age disclosure is blocked as personal information
 - Message reporting and automatic hiding after three different reports
+- Previously stored unsafe chat messages are permanently deleted during server startup
 - PostgreSQL migrations that run automatically during startup
 - Existing anonymous feelings wall with local fallback
 - SEO metadata and Google Search Console verification

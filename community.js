@@ -198,6 +198,7 @@ chatForm?.addEventListener("submit", async (event) => {
     await loadChatMessages();
   } catch (error) {
     const moderationMessages = {
+      AGE_DISCLOSURE: "ההודעה נדחתה כי אסור לשתף גיל אישי בצ'אט האנונימי.",
       PHONE_NUMBER: "ההודעה נדחתה כי אסור לשתף מספרי טלפון בצ'אט.",
       EMAIL_ADDRESS: "ההודעה נדחתה כי אסור לשתף כתובות דוא\"ל בצ'אט.",
       SOCIAL_HANDLE: "ההודעה נדחתה כי אסור לשתף שמות משתמש או פרטי רשתות חברתיות.",

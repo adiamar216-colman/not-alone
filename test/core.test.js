@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const { challenges, getDailyChallenge } = require("../src/challenges");
 const { moderateMessage } = require("../src/moderation");
 const { ModerationError, saveChatMessage } = require("../src/chat-service");
+const { deleteUnsafeStoredMessages } = require("../src/moderation-cleanup");
 const { hashPassword, verifyPassword } = require("../src/auth");
 
 test("daily challenge list contains at least 30 challenges", () => {
@@ -21,6 +22,13 @@ test("moderation blocks phone numbers in common formats", () => {
   assert.equal(moderateMessage("המספר שלי 050-123-4567").code, "PHONE_NUMBER");
   assert.equal(moderateMessage("call me +972 50 123 4567").code, "PHONE_NUMBER");
   assert.equal(moderateMessage("WhatsApp: 0501234567").code, "PHONE_NUMBER");
+});
+
+test("moderation blocks age disclosure in Hebrew and English", () => {
+  assert.equal(moderateMessage("אני בת 12").code, "AGE_DISCLOSURE");
+  assert.equal(moderateMessage("אני בן 15").code, "AGE_DISCLOSURE");
+  assert.equal(moderateMessage("I'm 14 years old").code, "AGE_DISCLOSURE");
+  assert.equal(moderateMessage("my age is 16").code, "AGE_DISCLOSURE");
 });
 
 test("moderation blocks email addresses and obfuscated email addresses", () => {
@@ -99,6 +107,31 @@ test("allowed chat messages are saved once with parameterized values", async () 
   assert.match(calls[0].sql, /INSERT INTO chat_messages/);
   assert.deepEqual(calls[0].values, [1, "לב-אמיץ-123", "תודה שהקשבת לי היום"]);
   assert.equal(saved.message, "תודה שהקשבת לי היום");
+});
+
+test("startup cleanup permanently deletes previously stored unsafe messages", async () => {
+  const calls = [];
+  const fakeDatabase = {
+    async query(sql, values) {
+      calls.push({ sql, values });
+      if (sql.startsWith("SELECT")) {
+        return {
+          rows: [
+            { id: 1, message: "מפגר" },
+            { id: 2, message: "אני בת 12" },
+            { id: 3, message: "תודה שעזרת לי היום" }
+          ]
+        };
+      }
+      return { rowCount: values[0].length };
+    }
+  };
+
+  const deleted = await deleteUnsafeStoredMessages(fakeDatabase);
+  assert.equal(deleted, 2);
+  assert.equal(calls.length, 2);
+  assert.match(calls[1].sql, /DELETE FROM chat_messages/);
+  assert.deepEqual(calls[1].values, [[1, 2]]);
 });
 
 test("passwords are hashed and validated with bcrypt", async () => {
