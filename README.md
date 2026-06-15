@@ -7,6 +7,10 @@
 - Hebrew RTL landing page
 - Daily animated courage wheel with 35 challenges
 - One shared challenge per Israel calendar day, persisted in PostgreSQL
+- Daily social situation question with three reflective choices
+- Local courage points and unlockable achievement badges
+- PostgreSQL-backed Wall of Courage for encouragements, compliments, and brave moments
+- Nine-card participant section ready for the final names
 - Registration and login with bcrypt password hashing
 - Secure HTTP-only session cookies
 - Automatically generated anonymous nicknames
@@ -39,7 +43,7 @@ npm start
 
 Open `http://localhost:3000`.
 
-Without `DATABASE_URL`, public content and the daily wheel still work, but account and chat APIs return `503`. The feelings wall falls back to browser storage.
+Without `DATABASE_URL`, public content, points, the daily situation, and the daily wheel still work. Account, chat, and Wall of Courage APIs return `503`. The older feelings wall falls back to browser storage.
 
 ## Environment Variables
 
@@ -75,12 +79,16 @@ The app runs all SQL files in `migrations/` automatically before accepting traff
 - `chat_messages`: anonymous chat messages and visibility status
 - `message_reports`: one report per user per message
 - `anonymous_feelings`: public feelings wall
+- `courage_wall_posts`: moderated encouragements, compliments, and brave moments
 - `schema_migrations`: applied migration history
 
 ## API Overview
 
 - `GET /api/health`
 - `GET /api/challenges/daily`
+- `GET /api/situations/daily`
+- `GET /api/courage-wall`
+- `POST /api/courage-wall`
 - `POST /api/auth/register`
 - `POST /api/auth/login`
 - `POST /api/auth/logout`
@@ -94,13 +102,17 @@ The app runs all SQL files in `migrations/` automatically before accepting traff
 
 1. Open `/api/health` and confirm `databaseConfigured` is `true`.
 2. Spin the wheel in two browsers and confirm the same daily challenge appears.
-3. Register with an email and password of at least eight characters.
-4. Log out and log back in.
-5. Confirm only the generated anonymous nickname is visible in chat.
-6. Accept the guidelines and send a supportive message.
-7. Try a phone number, email address, URL, or blocked word and confirm it is rejected.
-8. Report the same test message from three different accounts and confirm it becomes hidden.
-9. Refresh the page and confirm the session and chat messages persist.
+3. Complete the daily challenge and confirm 10 points appear and the first badge unlocks.
+4. Answer the daily social situation and confirm 3 more points are awarded only once.
+5. Add a safe encouragement to the Wall of Courage and refresh to confirm it persists.
+6. Try posting a phone number or offensive message to the wall and confirm it is rejected and not displayed.
+7. Register with an email and password of at least eight characters.
+8. Log out and log back in.
+9. Confirm only the generated anonymous nickname is visible in chat.
+10. Accept the guidelines and send a supportive message.
+11. Try a phone number, email address, URL, or blocked word and confirm it is rejected.
+12. Report the same test message from three different accounts and confirm it becomes hidden.
+13. Refresh the page and confirm the session and chat messages persist.
 
 ## Security Notes
 

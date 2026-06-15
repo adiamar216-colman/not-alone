@@ -60,11 +60,10 @@
       <ul class="nav-links" id="main-menu">
         <li><a href="#meaning">מה זה?</a></li>
         <li><a href="#challenges">אתגרים</a></li>
-        <li><a href="#tips">טיפים</a></li>
-        <li><a href="#share">שיתוף</a></li>
+        <li><a href="#daily-situation">מה הייתם עושים?</a></li>
+        <li><a href="#courage-wall">קיר האומץ</a></li>
+        <li><a href="#heroines">הגיבורות</a></li>
         <li><a href="#community">קהילה</a></li>
-        <li><a href="#stories">סיפורים</a></li>
-        <li><a href="#about">על הפרויקט</a></li>
         <li><a class="nav-cta" href="#account">כניסה</a></li>
       </ul>
     </nav>
@@ -129,13 +128,37 @@
           <p class="challenge-date" data-challenge-date>טוענים את האתגר היומי...</p>
           <h3 data-challenge-result>האתגר יתגלה אחרי הסיבוב</h3>
           <p>אותו אתגר מוצג לכל המשתמשים באותו יום. מחר יחכה כאן צעד חדש.</p>
+          <button class="button primary complete-challenge-button" type="button" data-complete-challenge hidden>סיימתי את האתגר</button>
         </div>
+      </div>
+      <div class="courage-progress" aria-label="התקדמות באומץ">
+        <div class="points-summary"><span>נקודות האומץ שלי</span><strong data-courage-points>0</strong></div>
+        <div class="badges-list" aria-label="הישגים">
+          <div class="achievement-badge" data-badge="first"><span>01</span><strong>צעד ראשון</strong><small>10 נקודות</small></div>
+          <div class="achievement-badge" data-badge="heart"><span>02</span><strong>לב אמיץ</strong><small>30 נקודות</small></div>
+          <div class="achievement-badge" data-badge="leader"><span>03</span><strong>מובילת אומץ</strong><small>70 נקודות</small></div>
+        </div>
+        <p class="progress-note" data-progress-note aria-live="polite">כל צעד קטן מצטבר.</p>
       </div>
       <div class="challenge-grid">
         <article class="challenge-card"><span class="challenge-number">1</span><h3>להגיד שלום למישהו חדש</h3><p>חיוך קטן ו“היי” יכולים לפתוח דלת לשיחה שלא ציפיתם לה.</p></article>
         <article class="challenge-card"><span class="challenge-number">2</span><h3>להזמין מישהו להצטרף</h3><p>אפשר לשאול: “רוצה לשבת איתנו?” או “בא לך להיות איתי בקבוצה?”</p></article>
         <article class="challenge-card"><span class="challenge-number">3</span><h3>לשתף דעה בכבוד</h3><p>להגיד “אני חושב/ת קצת אחרת” זו דרך אמיצה ומכבדת להיות נוכחים.</p></article>
         <article class="challenge-card"><span class="challenge-number">4</span><h3>לעזור למי שנשאר בחוץ</h3><p>לפעמים משפט אחד כמו “את/ה רוצה לבוא?” משנה למישהו את כל היום.</p></article>
+      </div>
+    </section>
+
+    <section class="section daily-situation-section" id="daily-situation">
+      <div class="section-heading">
+        <p class="eyebrow">רגע לחשוב יחד</p>
+        <h2>מה הייתם עושים?</h2>
+        <p>בכל יום מחכה כאן מצב חברתי אחר. אין תשובה מושלמת, יש הזדמנות לבחור תגובה אמיצה ומכבדת.</p>
+      </div>
+      <div class="situation-panel">
+        <p class="situation-label">המצב של היום</p>
+        <h3 data-situation-question>טוענים את השאלה היומית...</h3>
+        <div class="situation-options" data-situation-options></div>
+        <p class="situation-feedback" data-situation-feedback role="status" aria-live="polite"></p>
       </div>
     </section>
 
@@ -276,16 +299,38 @@
       </div>
     </section>
 
-    <section class="section contact-section" id="contact">
-      <div class="section-heading"><p class="eyebrow">רוצים לשתף?</p><h2>משוב והודעות</h2><p>הטופס הוא הדגמת ממשק בלבד ואינו שולח מידע לשרת.</p></div>
-      <form class="feedback-form" aria-label="טופס משוב">
-        <label for="name">שם</label>
-        <input id="name" name="name" type="text" placeholder="איך קוראים לך?">
-        <label for="message">הודעה</label>
-        <textarea id="message" name="message" rows="5" placeholder="אפשר לכתוב רעיון, מחשבה או אתגר שהיית רוצה להוסיף"></textarea>
-        <button class="button primary" type="submit">שליחת משוב</button>
-        <p class="form-note" role="status" aria-live="polite"></p>
-      </form>
+    <section class="section section-band heroines-section" id="heroines">
+      <div class="section-heading">
+        <p class="eyebrow">הקולות שמאחורי הפרויקט</p>
+        <h2>קיר הגיבורות שלנו</h2>
+        <p>תשע משתתפות שהביאו לפרויקט מחשבה, יצירתיות ואומץ. השמות הזמניים יוחלפו בהמשך.</p>
+      </div>
+      <div class="heroines-grid">
+        <article class="heroine-card"><span class="heroine-avatar">1</span><h3>חניכה 1</h3><p>הקול שלך יכול לתת אומץ למישהי אחרת.</p></article>
+        <article class="heroine-card"><span class="heroine-avatar">2</span><h3>חניכה 2</h3><p>הבאת סקרנות ורעיונות שהפכו את הפרויקט למיוחד.</p></article>
+        <article class="heroine-card"><span class="heroine-avatar">3</span><h3>חניכה 3</h3><p>הראית שגם צעד קטן יכול ליצור שינוי גדול.</p></article>
+        <article class="heroine-card"><span class="heroine-avatar">4</span><h3>חניכה 4</h3><p>הרגישות שלך עזרה לבנות מקום שמרגיש בטוח.</p></article>
+        <article class="heroine-card"><span class="heroine-avatar">5</span><h3>חניכה 5</h3><p>היצירתיות שלך הוסיפה צבע וחיים לכל רעיון.</p></article>
+        <article class="heroine-card"><span class="heroine-avatar">6</span><h3>חניכה 6</h3><p>ההתמדה שלך הזכירה לכולנו שלא מוותרים.</p></article>
+        <article class="heroine-card"><span class="heroine-avatar">7</span><h3>חניכה 7</h3><p>הכנות שלך הפכה את המסרים לאמיתיים ונוגעים.</p></article>
+        <article class="heroine-card"><span class="heroine-avatar">8</span><h3>חניכה 8</h3><p>הקשבת לאחרות והפכת רעיונות לעבודת צוות.</p></article>
+        <article class="heroine-card"><span class="heroine-avatar">9</span><h3>חניכה 9</h3><p>הבאת איתך אומץ לנסות, ללמוד וליצור.</p></article>
+      </div>
+    </section>
+
+    <section class="section courage-wall-section" id="courage-wall">
+      <div class="section-heading"><p class="eyebrow">מילים שנותנות כוח</p><h2>קיר האומץ והפרגונים</h2><p>שתפו בעילום שם מחמאה, עידוד או רגע אמיץ. ההודעות נשמרות בקהילה ומוצגות רק אחרי בדיקת בטיחות אוטומטית.</p></div>
+      <div class="courage-wall-layout">
+        <form class="courage-wall-form" data-courage-wall-form>
+          <label for="courage-category">מה תרצו לשתף?</label>
+          <select id="courage-category" name="category"><option value="encouragement">מילת עידוד</option><option value="compliment">פרגון או מחמאה</option><option value="brave_moment">רגע אמיץ שלי</option></select>
+          <label for="courage-message">ההודעה שלכם</label>
+          <textarea id="courage-message" name="message" rows="4" minlength="4" maxlength="240" placeholder="לדוגמה: היום הזמנתי מישהי שישבה לבד להצטרף אלינו" required></textarea>
+          <button class="button primary" type="submit">הוספה לקיר</button>
+          <p class="wall-form-note" data-courage-wall-status role="status" aria-live="polite"></p>
+        </form>
+        <div class="courage-posts" data-courage-wall-posts aria-live="polite"><p class="empty-wall">טוענים הודעות מעודדות...</p></div>
+      </div>
     </section>
   </main>
 
@@ -298,10 +343,13 @@
       <img src="assets/shavot-logo.png" alt="לוגו עמותת שוות" loading="lazy">
       <span>פותח במסגרת פרויקט הסיום של עמותת שוות</span>
     </div>
-    <a href="#top">חזרה למעלה</a>
+    <button class="back-to-top" type="button" data-back-to-top>חזרה למעלה</button>
   </footer>
   <script src="script.js"></script>
+  <script src="progress.js"></script>
   <script src="challenge-wheel.js"></script>
+  <script src="daily-situation.js"></script>
+  <script src="courage-wall.js"></script>
   <script src="community.js"></script>
 </body>
 </html>

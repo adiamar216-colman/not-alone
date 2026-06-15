@@ -4,6 +4,8 @@ const { challenges, getDailyChallenge } = require("../src/challenges");
 const { moderateMessage } = require("../src/moderation");
 const { ModerationError, saveChatMessage } = require("../src/chat-service");
 const { deleteUnsafeStoredMessages } = require("../src/moderation-cleanup");
+const { CourageWallError, saveCouragePost } = require("../src/courage-wall-service");
+const { situations, getDailySituation } = require("../src/situations");
 const { hashPassword, verifyPassword } = require("../src/auth");
 
 test("daily challenge list contains at least 30 challenges", () => {
@@ -16,6 +18,16 @@ test("daily challenge is stable for the same day", async () => {
   assert.equal(first.date, second.date);
   assert.equal(first.index, second.index);
   assert.equal(first.challenge, second.challenge);
+});
+
+test("daily social situation is stable and has useful choices", () => {
+  const first = getDailySituation();
+  const second = getDailySituation();
+  assert.ok(situations.length >= 7);
+  assert.equal(first.date, second.date);
+  assert.equal(first.id, second.id);
+  assert.equal(first.options.length, 3);
+  assert.equal(first.feedback.length, 3);
 });
 
 test("moderation blocks phone numbers in common formats", () => {
@@ -107,6 +119,31 @@ test("allowed chat messages are saved once with parameterized values", async () 
   assert.match(calls[0].sql, /INSERT INTO chat_messages/);
   assert.deepEqual(calls[0].values, [1, "לב-אמיץ-123", "תודה שהקשבת לי היום"]);
   assert.equal(saved.message, "תודה שהקשבת לי היום");
+});
+
+test("rejected courage wall posts never reach the database", async () => {
+  let queryCount = 0;
+  const fakeDatabase = { async query() { queryCount += 1; } };
+  await assert.rejects(
+    saveCouragePost(fakeDatabase, "encouragement", "Instagram: private_user"),
+    (error) => error instanceof CourageWallError && error.code === "SOCIAL_HANDLE"
+  );
+  assert.equal(queryCount, 0);
+});
+
+test("safe courage wall posts are stored with parameterized values", async () => {
+  const calls = [];
+  const fakeDatabase = {
+    async query(sql, values) {
+      calls.push({ sql, values });
+      return { rows: [{ id: 1, category: values[0], message: values[1] }] };
+    }
+  };
+  const saved = await saveCouragePost(fakeDatabase, "compliment", "כל הכבוד שניסית שוב היום");
+  assert.equal(calls.length, 1);
+  assert.match(calls[0].sql, /INSERT INTO courage_wall_posts/);
+  assert.deepEqual(calls[0].values, ["compliment", "כל הכבוד שניסית שוב היום"]);
+  assert.equal(saved.category, "compliment");
 });
 
 test("startup cleanup permanently deletes previously stored unsafe messages", async () => {

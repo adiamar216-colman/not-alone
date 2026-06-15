@@ -17,6 +17,8 @@ const {
 const { moderateMessage } = require("./src/moderation");
 const { ModerationError, saveChatMessage } = require("./src/chat-service");
 const { deleteUnsafeStoredMessages } = require("./src/moderation-cleanup");
+const { CourageWallError, saveCouragePost } = require("./src/courage-wall-service");
+const { getDailySituation } = require("./src/situations");
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -80,6 +82,45 @@ app.get("/api/challenges/daily", async (request, response) => {
 
 app.get("/api/challenges", (request, response) => {
   response.json({ challenges });
+});
+
+app.get("/api/situations/daily", (request, response) => {
+  response.json(getDailySituation());
+});
+
+app.get("/api/courage-wall", requireDatabase, async (request, response) => {
+  try {
+    const result = await pool.query(
+      `SELECT id, category, message, created_at
+       FROM courage_wall_posts
+       WHERE status = 'approved'
+       ORDER BY created_at DESC
+       LIMIT 18`
+    );
+    response.json({ posts: result.rows.map((row) => ({
+      id: row.id,
+      category: row.category,
+      message: row.message,
+      createdAt: row.created_at
+    })) });
+  } catch (error) {
+    console.error("Failed to load courage wall:", error);
+    response.status(500).json({ error: "Could not load courage wall." });
+  }
+});
+
+app.post("/api/courage-wall", chatLimiter, requireDatabase, async (request, response) => {
+  try {
+    const post = await saveCouragePost(pool, request.body.category, request.body.message);
+    response.status(201).json({ post });
+  } catch (error) {
+    if (error instanceof CourageWallError) {
+      response.status(400).json({ error: error.publicMessage, code: error.code });
+      return;
+    }
+    console.error("Failed to save courage post:", error);
+    response.status(500).json({ error: "Could not save courage post." });
+  }
 });
 
 app.get("/api/feelings", requireDatabase, async (request, response) => {

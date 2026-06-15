@@ -1,8 +1,6 @@
 ﻿const menuToggle = document.querySelector(".menu-toggle");
 const navLinks = document.querySelector(".nav-links");
 const navItems = document.querySelectorAll(".nav-links a");
-const feedbackForm = document.querySelector(".feedback-form");
-const formNote = document.querySelector(".form-note");
 const feelingForm = document.querySelector(".feeling-form");
 const feelingMessage = document.querySelector("#feeling-message");
 const feelingsList = document.querySelector(".feelings-list");
@@ -32,11 +30,8 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// The form is a static UI demo, so it confirms locally without sending data.
-feedbackForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  formNote.textContent = "תודה! זו הדגמה בלבד, ולכן ההודעה לא נשלחה לשרת.";
-  feedbackForm.reset();
+document.querySelector("[data-back-to-top]")?.addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 const feelingStorageKey = "socialCourageFeelings";

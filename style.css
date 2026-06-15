@@ -1247,6 +1247,193 @@ var(--max-width));
   display: none !important;
 }
 
+/* Courage progress, daily situation and community wall */
+.complete-challenge-button {
+  margin-top: 12px;
+}
+
+.courage-progress {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.7fr) minmax(0, 2fr);
+  gap: 18px;
+  margin: 28px 0 40px;
+  padding: 20px;
+  border: 1px solid rgba(39, 50, 56, 0.1);
+  border-radius: var(--radius);
+  background: #ffffff;
+  box-shadow: var(--shadow-soft);
+}
+
+.points-summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--green-soft);
+  color: var(--primary-dark);
+}
+
+.points-summary span { font-weight: 700; }
+.points-summary strong { font-size: 2.6rem; line-height: 1; margin-top: 8px; }
+
+.badges-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.achievement-badge {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+  padding: 14px 8px;
+  border: 1px dashed rgba(39, 50, 56, 0.22);
+  border-radius: var(--radius);
+  color: var(--muted);
+  background: #f7f5f2;
+  filter: grayscale(1);
+  opacity: 0.62;
+  transition: transform 180ms ease, opacity 180ms ease, background 180ms ease;
+}
+
+.achievement-badge span { font-weight: 800; color: var(--primary); }
+.achievement-badge small { font-size: 0.78rem; }
+.achievement-badge.is-unlocked { background: #fff6dc; border-style: solid; filter: none; opacity: 1; }
+.achievement-badge.is-unlocked:hover { transform: translateY(-3px); }
+
+.progress-note {
+  grid-column: 1 / -1;
+  min-height: 24px;
+  margin: 0;
+  text-align: center;
+  color: var(--primary-dark);
+  font-weight: 700;
+}
+
+.situation-panel {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 38px);
+  border: 1px solid rgba(39, 50, 56, 0.1);
+  border-radius: var(--radius);
+  background: #fffaf5;
+  box-shadow: var(--shadow-soft);
+}
+
+.situation-label {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-weight: 800;
+}
+
+.situation-panel h3 { font-size: clamp(1.3rem, 3vw, 1.8rem); margin: 0 0 22px; }
+.situation-options { display: grid; gap: 10px; }
+
+.situation-option {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(47, 125, 117, 0.3);
+  border-radius: var(--radius);
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.situation-option:hover:not(:disabled),
+.situation-option:focus-visible { transform: translateX(-4px); border-color: var(--primary); }
+.situation-option.is-selected { background: var(--green-soft); border-color: var(--primary); }
+.situation-option:disabled { cursor: default; }
+.situation-feedback { min-height: 26px; margin: 18px 0 0; color: var(--primary-dark); font-weight: 700; }
+
+.heroines-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.heroine-card {
+  padding: 22px;
+  border: 1px solid rgba(39, 50, 56, 0.09);
+  border-radius: var(--radius);
+  background: #ffffff;
+  box-shadow: var(--shadow-soft);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.heroine-card:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(36, 67, 63, 0.12); }
+.heroine-card h3 { margin: 12px 0 5px; }
+.heroine-card p { margin: 0; color: var(--muted); }
+.heroine-avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--green-soft);
+  color: var(--primary-dark);
+  font-weight: 800;
+}
+
+.courage-wall-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.7fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.courage-wall-form {
+  display: grid;
+  gap: 10px;
+  padding: 22px;
+  border-radius: var(--radius);
+  background: #fff7ef;
+}
+
+.courage-wall-form label { font-weight: 800; }
+.courage-wall-form select,
+.courage-wall-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid rgba(39, 50, 56, 0.2);
+  border-radius: var(--radius);
+  background: #ffffff;
+  color: var(--text);
+  font: inherit;
+}
+
+.courage-wall-form textarea { resize: vertical; }
+.courage-posts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.courage-post {
+  min-height: 130px;
+  padding: 18px;
+  border: 1px solid rgba(39, 50, 56, 0.1);
+  border-radius: var(--radius);
+  background: #ffffff;
+  box-shadow: var(--shadow-soft);
+}
+.courage-post span { color: var(--primary); font-size: 0.84rem; font-weight: 800; }
+.courage-post p { margin: 9px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.wall-form-note { min-height: 24px; margin: 2px 0 0; color: var(--primary-dark); font-weight: 700; }
+.wall-form-note.is-error { color: #9d342a; }
+
+.back-to-top {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.back-to-top:hover,
+.back-to-top:focus-visible { background: rgba(255, 255, 255, 0.12); }
+
 @media (max-width: 760px) {
   .daily-challenge-layout,
   .auth-forms {
@@ -1275,5 +1462,16 @@ var(--max-width));
   .chat-panel,
   .daily-challenge-result {
     padding: 20px;
+  }
+
+  .courage-progress,
+  .courage-wall-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .badges-list,
+  .heroines-grid,
+  .courage-posts {
+    grid-template-columns: 1fr;
   }
 }
