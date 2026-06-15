@@ -15,6 +15,7 @@ const {
   generateAnonymousNickname
 } = require("./src/auth");
 const { moderateMessage } = require("./src/moderation");
+const { ModerationError, saveChatMessage } = require("./src/chat-service");
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -237,28 +238,16 @@ app.get("/api/chat/messages", requireDatabase, requireAuth, requireGuidelines, a
 
 app.post("/api/chat/messages", chatLimiter, requireDatabase, requireAuth, requireGuidelines, async (request, response) => {
   const message = String(request.body.message || "").trim();
-  const moderation = moderateMessage(message, maxChatMessageLength);
-
-  if (!moderation.allowed) {
-    response.status(400).json({ error: moderation.publicMessage, code: moderation.code });
-    return;
-  }
 
   try {
-    const result = await pool.query(
-      `INSERT INTO chat_messages (user_id, anonymous_nickname, message)
-       VALUES ($1, $2, $3)
-       RETURNING id, anonymous_nickname, message, created_at`,
-      [request.user.id, request.user.anonymous_nickname, message]
-    );
-    const row = result.rows[0];
-    response.status(201).json({ message: {
-      id: row.id,
-      nickname: row.anonymous_nickname,
-      message: row.message,
-      createdAt: row.created_at
-    } });
+    const savedMessage = await saveChatMessage(pool, request.user, message, maxChatMessageLength);
+    response.status(201).json({ message: savedMessage });
   } catch (error) {
+    if (error instanceof ModerationError) {
+      console.warn("Blocked chat message", { userId: request.user.id, reason: error.code });
+      response.status(400).json({ error: error.publicMessage, code: error.code });
+      return;
+    }
     console.error("Failed to send chat message:", error);
     response.status(500).json({ error: "Could not send message." });
   }

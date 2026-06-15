@@ -198,8 +198,13 @@ chatForm?.addEventListener("submit", async (event) => {
     await loadChatMessages();
   } catch (error) {
     const moderationMessages = {
-      PERSONAL_INFO: "אין לשתף פרטים אישיים בצ'אט האנונימי.",
+      PHONE_NUMBER: "ההודעה נדחתה כי אסור לשתף מספרי טלפון בצ'אט.",
+      EMAIL_ADDRESS: "ההודעה נדחתה כי אסור לשתף כתובות דוא\"ל בצ'אט.",
+      SOCIAL_HANDLE: "ההודעה נדחתה כי אסור לשתף שמות משתמש או פרטי רשתות חברתיות.",
+      HOME_ADDRESS: "ההודעה נדחתה כי אסור לשתף כתובת מגורים או מיקום אישי.",
+      PERSONAL_CONTACT: "ההודעה נדחתה כי אסור לשתף פרטי קשר אישיים.",
       OFFENSIVE_LANGUAGE: "ההודעה נחסמה כדי לשמור על שיחה מכבדת.",
+      HATE_SPEECH: "ההודעה נדחתה כי דברי שנאה אינם מותרים בקהילה.",
       HARASSMENT: "ההודעה עלולה לפגוע במישהו ולכן לא פורסמה.",
       SPAM: "ההודעה נראית כמו ספאם ולכן לא פורסמה."
     };

@@ -2,6 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { challenges, getDailyChallenge } = require("../src/challenges");
 const { moderateMessage } = require("../src/moderation");
+const { ModerationError, saveChatMessage } = require("../src/chat-service");
 const { hashPassword, verifyPassword } = require("../src/auth");
 
 test("daily challenge list contains at least 30 challenges", () => {
@@ -16,11 +17,88 @@ test("daily challenge is stable for the same day", async () => {
   assert.equal(first.challenge, second.challenge);
 });
 
-test("moderation blocks offensive language and personal information", () => {
+test("moderation blocks phone numbers in common formats", () => {
+  assert.equal(moderateMessage("המספר שלי 050-123-4567").code, "PHONE_NUMBER");
+  assert.equal(moderateMessage("call me +972 50 123 4567").code, "PHONE_NUMBER");
+  assert.equal(moderateMessage("WhatsApp: 0501234567").code, "PHONE_NUMBER");
+});
+
+test("moderation blocks email addresses and obfuscated email addresses", () => {
+  assert.equal(moderateMessage("email me at teen@example.com").code, "EMAIL_ADDRESS");
+  assert.equal(moderateMessage("teen [at] example [dot] com").code, "EMAIL_ADDRESS");
+});
+
+test("moderation blocks social network handles and contact links", () => {
+  assert.equal(moderateMessage("Instagram: my_private_user").code, "SOCIAL_HANDLE");
+  assert.equal(moderateMessage("הטיקטוק שלי @teen.user").code, "SOCIAL_HANDLE");
+  assert.equal(moderateMessage("add me on Snapchat: teen_snap").code, "SOCIAL_HANDLE");
+  assert.equal(moderateMessage("Telegram username: private_user").code, "SOCIAL_HANDLE");
+  assert.equal(moderateMessage("WhatsApp username: private_user").code, "SOCIAL_HANDLE");
+  assert.equal(moderateMessage("t.me/private_user").code, "SOCIAL_HANDLE");
+});
+
+test("moderation blocks home addresses and personal contact information", () => {
+  assert.equal(moderateMessage("אני גר ברחוב הרצל 12").code, "HOME_ADDRESS");
+  assert.equal(moderateMessage("my address is 15 King Street").code, "HOME_ADDRESS");
+  assert.equal(moderateMessage("contact me, my phone is private").code, "PERSONAL_CONTACT");
+  assert.equal(moderateMessage("www.example.com/profile").code, "PERSONAL_CONTACT");
+});
+
+test("moderation blocks profanity, insults, hate speech and harassment", () => {
   assert.equal(moderateMessage("אתה טיפש").code, "OFFENSIVE_LANGUAGE");
-  assert.equal(moderateMessage("הטלפון שלי 050-123-4567").code, "PERSONAL_INFO");
-  assert.equal(moderateMessage("email me at teen@example.com").code, "PERSONAL_INFO");
+  assert.equal(moderateMessage("you are an idiot").code, "OFFENSIVE_LANGUAGE");
+  assert.equal(moderateMessage("i.d.i.o.t").code, "OFFENSIVE_LANGUAGE");
+  assert.equal(moderateMessage("אני שונא את כל היהודים").code, "HATE_SPEECH");
+  assert.equal(moderateMessage("everyone hates you").code, "HARASSMENT");
+});
+
+test("moderation allows ordinary supportive conversation", () => {
   assert.equal(moderateMessage("היום היה קשה, תודה שהקשבת").allowed, true);
+  assert.equal(moderateMessage("I felt nervous, but I tried talking to someone").allowed, true);
+});
+
+test("rejected chat messages never call the database", async () => {
+  let queryCount = 0;
+  const fakeDatabase = {
+    async query() {
+      queryCount += 1;
+      throw new Error("Database should not be called for rejected content");
+    }
+  };
+
+  await assert.rejects(
+    saveChatMessage(fakeDatabase, { id: 1, anonymous_nickname: "לב-אמיץ-123" }, "Instagram: private_user"),
+    (error) => error instanceof ModerationError && error.code === "SOCIAL_HANDLE"
+  );
+  assert.equal(queryCount, 0);
+});
+
+test("allowed chat messages are saved once with parameterized values", async () => {
+  const calls = [];
+  const fakeDatabase = {
+    async query(sql, values) {
+      calls.push({ sql, values });
+      return {
+        rows: [{
+          id: 9,
+          anonymous_nickname: "לב-אמיץ-123",
+          message: values[2],
+          created_at: new Date("2026-06-15T10:00:00Z")
+        }]
+      };
+    }
+  };
+
+  const saved = await saveChatMessage(
+    fakeDatabase,
+    { id: 1, anonymous_nickname: "לב-אמיץ-123" },
+    "תודה שהקשבת לי היום"
+  );
+
+  assert.equal(calls.length, 1);
+  assert.match(calls[0].sql, /INSERT INTO chat_messages/);
+  assert.deepEqual(calls[0].values, [1, "לב-אמיץ-123", "תודה שהקשבת לי היום"]);
+  assert.equal(saved.message, "תודה שהקשבת לי היום");
 });
 
 test("passwords are hashed and validated with bcrypt", async () => {
